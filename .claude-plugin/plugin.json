@@ -1,0 +1,20 @@
+{
+  "name": "claudepet",
+  "version": "0.23.2",
+  "description": "ClaudePet — a Windows desktop companion & butler for Claude Code with live screen vision, voice input/output and multi-agent task dispatch",
+  "author": {
+    "name": "Belate-stay"
+  },
+  "homepage": "https://github.com/Belate-stay/ClaudePet",
+  "repository": "https://github.com/Belate-stay/ClaudePet",
+  "license": "MIT",
+  "keywords": [
+    "claudepet",
+    "desktop-pet",
+    "companion",
+    "screen-vision",
+    "windows",
+    "voice",
+    "butler"
+  ]
+}

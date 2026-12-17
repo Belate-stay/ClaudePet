@@ -1,0 +1,47 @@
+name: release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate PowerShell syntax
+        shell: powershell
+        run: |
+          $bad = 0
+          $files = @(Get-ChildItem runtime, bin -Filter *.ps1 -Recurse)
+          $files += Get-Item install.ps1
+          foreach ($f in $files) {
+            $tokens = $null; $errors = $null
+            [void][System.Management.Automation.Language.Parser]::ParseFile($f.FullName, [ref]$tokens, [ref]$errors)
+            if ($errors -and $errors.Count -gt 0) {
+              $bad += $errors.Count
+              Write-Host "Syntax errors in $($f.Name):"
+              $errors | Select-Object -First 5 | ForEach-Object { Write-Host "  L$($_.Extent.StartLineNumber): $($_.Message)" }
+            }
+          }
+          if ($bad -gt 0) { exit 1 }
+
+      - name: Build ClaudePet.zip
+        shell: powershell
+        run: |
+          New-Item -ItemType Directory -Force stage\runtime, stage\bin | Out-Null
+          Copy-Item -Path runtime\* -Destination stage\runtime\ -Recurse -Force
+          Copy-Item -Path bin\claudepet.cmd, bin\claudepet.ps1 -Destination stage\bin\ -Force
+          Compress-Archive -Path stage\* -DestinationPath ClaudePet.zip -Force
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            ClaudePet.zip
+            install.ps1

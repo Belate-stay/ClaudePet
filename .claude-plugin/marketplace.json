@@ -1,0 +1,30 @@
+{
+  "name": "claudepet",
+  "owner": {
+    "name": "Belate-stay"
+  },
+  "metadata": {
+    "description": "ClaudePet marketplace — desktop companion & butler for Claude Code on Windows"
+  },
+  "plugins": [
+    {
+      "name": "claudepet",
+      "source": "./",
+      "description": "ClaudePet — Windows desktop companion & butler with live screen vision, voice and multi-agent task dispatch",
+      "version": "0.23.2",
+      "author": {
+        "name": "Belate-stay"
+      },
+      "homepage": "https://github.com/Belate-stay/ClaudePet",
+      "repository": "https://github.com/Belate-stay/ClaudePet",
+      "license": "MIT",
+      "keywords": [
+        "claudepet",
+        "desktop-pet",
+        "companion",
+        "screen-vision",
+        "windows"
+      ]
+    }
+  ]
+}
