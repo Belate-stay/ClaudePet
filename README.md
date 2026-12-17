@@ -307,7 +307,7 @@ ClaudePet/
 │  ├─ start-bubble.ps1      # 启动编排：清理旧进程 → 启动三件套
 │  ├─ launch-silent.vbs     # 无窗口自启入口
 │  └─ fonts/                # 内置霞鹜文楷 Lite + SIL OFL 1.1 许可
-├─ bin/
+├─ scripts/                 # 统一入口脚本（不放 bin/ 以满足 claude.ai 插件目录规范）
 │  ├─ claudepet.ps1         # 统一 CLI：start / stop / status / say / doctor / version
 │  ├─ claudepet.js          # npm 薄壳（转调 powershell.exe）
 │  └─ claudepet.cmd         # Release 入口
@@ -329,13 +329,13 @@ ClaudePet/
   powershell -NoProfile -ExecutionPolicy Bypass -STA -File .\runtime\start-bubble.ps1
   # 或使用统一 CLI / 指定数据目录
   $env:CLAUDEPET_HOME = "$env:TEMP\claudepet-dev"
-  powershell -NoProfile -ExecutionPolicy Bypass -File .\bin\claudepet.ps1 doctor
+  powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\claudepet.ps1 doctor
   ```
 
 - **语法自检**（无需安装任何依赖，PowerShell 自带解析器）：
 
   ```powershell
-  Get-ChildItem runtime, bin -Filter *.ps1 | ForEach-Object {
+  Get-ChildItem runtime, scripts -Filter *.ps1 | ForEach-Object {
     $t = $null; $e = $null
     [void][System.Management.Automation.Language.Parser]::ParseFile($_.FullName, [ref]$t, [ref]$e)
     if ($e.Count) { Write-Host "FAIL $($_.Name): $($e[0].Message)" }
@@ -352,14 +352,14 @@ ClaudePet/
   python -m build            # 生成 dist/claudepet-0.23.2-py3-none-any.whl 与 sdist
   ```
 
-- **发布 Release**：打 `v*` tag 并推送，GitHub Actions 会自动校验全部 PowerShell 语法、打包 `ClaudePet.zip`（含 `runtime/` 与 `bin/`）并创建 Release，同时附带 `install.ps1`。
+- **发布 Release**：打 `v*` tag 并推送，GitHub Actions 会自动校验全部 PowerShell 语法、打包 `ClaudePet.zip`（含 `runtime/` 与 `bin/` 启动器）并创建 Release，同时附带 `install.ps1`。
 
   ```powershell
   git tag v0.23.2
   git push origin v0.23.2
   ```
 
-- **版本号同步位置**：`runtime/bubble.ps1`（`$script:AppVersion` 及设置页文案）、`bin/claudepet.ps1`（`$script:CliVersion`）、`package.json`、`pyproject.toml`、`.claude-plugin/plugin.json`、`.claude-plugin/marketplace.json`、`python/claudepet/__init__.py`。
+- **版本号同步位置**：`runtime/bubble.ps1`（`$script:AppVersion` 及设置页文案）、`scripts/claudepet.ps1`（`$script:CliVersion`）、`package.json`、`pyproject.toml`、`.claude-plugin/plugin.json`、`.claude-plugin/marketplace.json`、`python/claudepet/__init__.py`。
 
 - **编码约定**：`runtime/` 下含中文的 `.ps1` 必须保存为 **UTF-8 with BOM**，否则 Windows PowerShell 5.1 会解析乱码；其余 `.md` / `.json` / `.js` / `.py` 使用 UTF-8 无 BOM。
 

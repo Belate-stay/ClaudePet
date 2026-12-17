@@ -18,7 +18,7 @@ jobs:
         shell: powershell
         run: |
           $bad = 0
-          $files = @(Get-ChildItem runtime, bin -Filter *.ps1 -Recurse)
+          $files = @(Get-ChildItem runtime, scripts -Filter *.ps1 -Recurse)
           $files += Get-Item install.ps1
           foreach ($f in $files) {
             $tokens = $null; $errors = $null
@@ -36,7 +36,7 @@ jobs:
         run: |
           New-Item -ItemType Directory -Force stage\runtime, stage\bin | Out-Null
           Copy-Item -Path runtime\* -Destination stage\runtime\ -Recurse -Force
-          Copy-Item -Path bin\claudepet.cmd, bin\claudepet.ps1 -Destination stage\bin\ -Force
+          Copy-Item -Path scripts\claudepet.cmd, scripts\claudepet.ps1 -Destination stage\bin\ -Force
           Compress-Archive -Path stage\* -DestinationPath ClaudePet.zip -Force
 
       - name: Publish GitHub Release

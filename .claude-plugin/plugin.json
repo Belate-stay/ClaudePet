@@ -16,5 +16,18 @@
     "windows",
     "voice",
     "butler"
-  ]
+  ],
+  "network": {
+    "hosts": [
+      "api.anthropic.com",
+      "api.github.com",
+      "github.com",
+      "objects.githubusercontent.com",
+      "api.deepseek.com",
+      "api.moonshot.cn",
+      "api.moonshot.ai",
+      "api.siliconflow.cn",
+      "openrouter.ai"
+    ]
+  }
 }

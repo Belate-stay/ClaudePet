@@ -13,12 +13,12 @@
     "url": "https://github.com/Belate-stay/ClaudePet/issues"
   },
   "bin": {
-    "claudepet": "bin/claudepet.js"
+    "claudepet": "scripts/claudepet.js"
   },
   "files": [
-    "bin/claudepet.js",
-    "bin/claudepet.ps1",
-    "bin/claudepet.cmd",
+    "scripts/claudepet.js",
+    "scripts/claudepet.ps1",
+    "scripts/claudepet.cmd",
     "runtime/",
     "LICENSE",
     "README.md"

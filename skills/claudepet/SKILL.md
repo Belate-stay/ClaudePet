@@ -6,18 +6,18 @@ description: Drive the ClaudePet Windows desktop companion (启动/停止/状态
 # ClaudePet
 
 ClaudePet is a Windows 10/11 desktop companion (WPF desktop pet + speech bubble + tray + optional voice) backed by Claude Code CLI.
-The plugin bundles the full runtime under `${CLAUDE_PLUGIN_ROOT}\runtime` and one launcher: `${CLAUDE_PLUGIN_ROOT}\bin\claudepet.ps1`.
+The plugin bundles the full runtime under `${CLAUDE_PLUGIN_ROOT}\runtime` and one launcher: `${CLAUDE_PLUGIN_ROOT}\scripts\claudepet.ps1`.
 
 ## Commands
 
 Always invoke the bundled launcher through Windows PowerShell:
 
 ```powershell
-& "$env:CLAUDE_PLUGIN_ROOT\bin\claudepet.ps1" start     # default when no command given; add --no-backend to skip the Claude backend
-& "$env:CLAUDE_PLUGIN_ROOT\bin\claudepet.ps1" stop
-& "$env:CLAUDE_PLUGIN_ROOT\bin\claudepet.ps1" status
-& "$env:CLAUDE_PLUGIN_ROOT\bin\claudepet.ps1" say "文本"
-& "$env:CLAUDE_PLUGIN_ROOT\bin\claudepet.ps1" doctor
+& "$env:CLAUDE_PLUGIN_ROOT\scripts\claudepet.ps1" start     # default when no command given; add --no-backend to skip the Claude backend
+& "$env:CLAUDE_PLUGIN_ROOT\scripts\claudepet.ps1" stop
+& "$env:CLAUDE_PLUGIN_ROOT\scripts\claudepet.ps1" status
+& "$env:CLAUDE_PLUGIN_ROOT\scripts\claudepet.ps1" say "文本"
+& "$env:CLAUDE_PLUGIN_ROOT\scripts\claudepet.ps1" doctor
 ```
 
 If `CLAUDE_PLUGIN_ROOT` is not set, locate the plugin root as the folder containing `.claude-plugin\plugin.json`.

@@ -7,7 +7,7 @@ allowed-tools: Bash(powershell.exe:*)
 Start ClaudePet with the launcher bundled in this plugin:
 
 ```powershell
-& "$env:CLAUDE_PLUGIN_ROOT\bin\claudepet.ps1" start $ARGUMENTS
+& "$env:CLAUDE_PLUGIN_ROOT\scripts\claudepet.ps1" start $ARGUMENTS
 ```
 
 If `$env:CLAUDE_PLUGIN_ROOT` is empty in your shell, use the directory that contains `.claude-plugin\plugin.json` of this plugin instead.

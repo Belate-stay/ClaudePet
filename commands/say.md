@@ -9,7 +9,7 @@ Make the ClaudePet desktop pet show this message in its speech bubble: $ARGUMENT
 Run:
 
 ```powershell
-& "$env:CLAUDE_PLUGIN_ROOT\bin\claudepet.ps1" say "$ARGUMENTS"
+& "$env:CLAUDE_PLUGIN_ROOT\scripts\claudepet.ps1" say "$ARGUMENTS"
 ```
 
 If `$env:CLAUDE_PLUGIN_ROOT` is empty in your shell, use the directory that contains `.claude-plugin\plugin.json` of this plugin instead.

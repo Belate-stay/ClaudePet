@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 'use strict';
 
-// Thin npm launcher shim: delegates everything to bin/claudepet.ps1 (Windows PowerShell 5.1).
+// Thin npm launcher shim: delegates everything to the sibling claudepet.ps1 (Windows PowerShell 5.1).
 const { spawnSync } = require('child_process');
 const path = require('path');
 
