@@ -1,5 +1,5 @@
 {
-  "name": "claudepet",
+  "name": "@belate/claudepet",
   "version": "0.23.2",
   "description": "ClaudePet — a Windows desktop companion & butler for Claude Code with live screen vision, voice and multi-agent task dispatch",
   "license": "MIT",
@@ -39,5 +39,8 @@
     "voice",
     "windows",
     "wpf"
-  ]
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
 }

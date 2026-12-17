@@ -13,7 +13,7 @@
 [![Windows 10 | 11](https://img.shields.io/badge/Windows-10%20%7C%2011-D77757?style=flat-square&logo=windows11&logoColor=white)](#-安装)
 [![PowerShell 5.1](https://img.shields.io/badge/PowerShell-5.1-5391FE?style=flat-square&logo=powershell&logoColor=white)](#-架构原理)
 [![Claude Code Plugin](https://img.shields.io/badge/Claude%20Code-Plugin-7C5CFF?style=flat-square)](#-安装)
-[![npm](https://img.shields.io/badge/npm-claudepet-CB3837?style=flat-square&logo=npm&logoColor=white)](#-安装)
+[![npm](https://img.shields.io/badge/npm-@belate%2Fclaudepet-CB3837?style=flat-square&logo=npm&logoColor=white)](#-安装)
 [![PyPI](https://img.shields.io/badge/pip-claudepet-3775A9?style=flat-square&logo=pypi&logoColor=white)](#-安装)
 [![Version](https://img.shields.io/badge/version-v0.23.2-D77757?style=flat-square)](#-开发与发布)
 [![License: MIT](https://img.shields.io/badge/License-MIT-3DA639?style=flat-square)](LICENSE)
@@ -125,8 +125,10 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1 -Version 0.23.2
 ### 方式三：npm
 
 ```powershell
-npm install -g claudepet
+npm install -g @belate/claudepet
 ```
+
+> npm 上 `claudepet` 与已有包 `claude-pet` 名称过于相近被平台拒绝，因此改用 `@belate` 作用域发布；安装后的命令仍然是 `claudepet`。
 
 ### 方式四：pip
 
@@ -402,7 +404,7 @@ ClaudePet/
 
 1. `claudepet stop`
 2. 若开过开机自启：设置里关闭，或删除注册表 `HKCU:\Software\Microsoft\Windows\CurrentVersion\Run` 下的 `ClaudePet`
-3. 按安装方式卸载：`npm uninstall -g claudepet` / `pip uninstall claudepet`；并把 `%LOCALAPPDATA%\ClaudePet\bin` 从用户 PATH 中移除
+3. 按安装方式卸载：`npm uninstall -g @belate/claudepet` / `pip uninstall claudepet`；并把 `%LOCALAPPDATA%\ClaudePet\bin` 从用户 PATH 中移除
 4. 删除数据目录 `%LOCALAPPDATA%\ClaudePet`（会一并清掉配置、养成进度与日志）
 </details>
 
